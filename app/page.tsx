@@ -369,7 +369,6 @@ const translations = {
   pt: {
     nav: { about: "Sobre", experience: "Carreira", projects: "Projetos", stats: "Métricas", tech: "Stack", contact: "Contato", resume: "Currículo", lang: "EN", menu: "Menu" },
     hero: {
-      availability: "Aberto a novas oportunidades",
       specialist: "Analista e desenvolvedor de sistemas. Trabalho com",
       rpa: "ERP Senior",
       and: "e construo",
@@ -448,7 +447,6 @@ const translations = {
   en: {
     nav: { about: "About", experience: "Career", projects: "Projects", stats: "Numbers", tech: "Stack", contact: "Contact", resume: "Resume", lang: "PT", menu: "Menu" },
     hero: {
-      availability: "Open to new opportunities",
       specialist: "Systems analyst and developer. I work with the",
       rpa: "Senior ERP",
       and: "and build",
@@ -911,6 +909,24 @@ export default function Portfolio() {
     ? projects 
     : projects.filter(p => p.category === currentActiveCategory);
 
+  // Paginação dos projetos: 6 por página (3 colunas) no desktop, 4 no celular/tablet
+  const [projPage, setProjPage] = React.useState(0);
+  const [projPerPage, setProjPerPage] = React.useState(6);
+  React.useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const upd = () => setProjPerPage(mq.matches ? 6 : 4);
+    upd(); mq.addEventListener('change', upd);
+    return () => mq.removeEventListener('change', upd);
+  }, []);
+  const totalProjPages = Math.max(1, Math.ceil(filteredProjects.length / projPerPage));
+  const safeProjPage = Math.min(projPage, totalProjPages - 1);
+  const pagedProjects = filteredProjects.slice(safeProjPage * projPerPage, (safeProjPage + 1) * projPerPage);
+  const goProjPage = (n: number) => {
+    setProjPage(Math.max(0, Math.min(totalProjPages - 1, n)));
+    const el = document.getElementById('projects');
+    if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   const statsData = React.useMemo(() => {
     const systemsCategoryName = lang === 'pt' ? "Sistemas" : "Systems";
     const automationCategoryName = lang === 'pt' ? "Automação" : "Automation";
@@ -1092,12 +1108,6 @@ export default function Portfolio() {
             transition={{ duration: 0.6 }}
             className="flex-1 text-center md:text-left"
           >
-            <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-4">
-              <span className="text-emerald-300 text-sm bg-emerald-950/40 border border-emerald-500/25 px-3 py-1 rounded-full flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                {t.hero.availability}
-              </span>
-            </div>
 
             <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-white tracking-tight leading-[0.95] mb-6 md:mb-8">
               Ygor <span className="text-cyan-400">Teixeira</span>
@@ -1336,7 +1346,7 @@ export default function Portfolio() {
               {categories.map(cat => (
                 <button
                   key={cat}
-                  onClick={() => setActiveCategory(cat)}
+                  onClick={() => { setActiveCategory(cat); setProjPage(0); }}
                   className={`px-4 py-2 rounded-xl text-sm font-medium transition-all duration-500 relative whitespace-nowrap ${
                     currentActiveCategory === cat ? 'text-white' : 'text-stone-500 hover:text-stone-300'
                   }`}
@@ -1359,7 +1369,7 @@ export default function Portfolio() {
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
           >
             <AnimatePresence mode="popLayout">
-              {filteredProjects.map((project) => (
+              {pagedProjects.map((project) => (
                 <motion.div
                   key={project.title}
                   layout
@@ -1377,6 +1387,48 @@ export default function Portfolio() {
               ))}
             </AnimatePresence>
           </motion.div>
+
+          {totalProjPages > 1 && (
+            <nav aria-label={lang === 'pt' ? 'Páginas de projetos' : 'Project pages'} className="mt-10 flex items-center justify-center gap-2">
+              <button
+                onClick={() => goProjPage(safeProjPage - 1)}
+                disabled={safeProjPage === 0}
+                aria-label={t.experience.prev}
+                className="flex items-center justify-center w-11 h-11 rounded-xl bg-stone-900 border border-stone-800 text-stone-300 hover:border-cyan-400 hover:text-cyan-400 transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+              >
+                <ArrowLeft className="w-5 h-5" />
+              </button>
+              <div className="hidden sm:flex items-center gap-2">
+                {Array.from({ length: totalProjPages }, (_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => goProjPage(i)}
+                    aria-current={i === safeProjPage ? 'page' : undefined}
+                    aria-label={`${t.experience.page} ${i + 1}`}
+                    className={`w-11 h-11 rounded-xl border text-sm font-medium transition-colors cursor-pointer ${i === safeProjPage ? 'border-cyan-400 bg-cyan-500/10 text-white' : 'border-stone-800 bg-stone-900 text-stone-400 hover:border-cyan-500/50 hover:text-white'}`}
+                  >
+                    {i + 1}
+                  </button>
+                ))}
+              </div>
+              <span className="sm:hidden min-w-24 text-center text-sm text-stone-400" aria-live="polite">
+                {safeProjPage + 1} {t.experience.of} {totalProjPages}
+              </span>
+              <button
+                onClick={() => goProjPage(safeProjPage + 1)}
+                disabled={safeProjPage === totalProjPages - 1}
+                aria-label={t.experience.next}
+                className="flex items-center justify-center w-11 h-11 rounded-xl bg-stone-900 border border-stone-800 text-stone-300 hover:border-cyan-400 hover:text-cyan-400 transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+              >
+                <ArrowRight className="w-5 h-5" />
+              </button>
+            </nav>
+          )}
+          <p className="mt-3 text-center text-xs text-stone-500">
+            {lang === 'pt'
+              ? `${filteredProjects.length === 0 ? 0 : safeProjPage * projPerPage + 1}–${safeProjPage * projPerPage + pagedProjects.length} de ${filteredProjects.length} projetos`
+              : `${filteredProjects.length === 0 ? 0 : safeProjPage * projPerPage + 1}–${safeProjPage * projPerPage + pagedProjects.length} of ${filteredProjects.length} projects`}
+          </p>
 
           {filteredProjects.length === 0 && (
             <div className="py-20 text-center text-stone-600 font-mono italic">
