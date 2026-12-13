@@ -711,7 +711,6 @@ const getProjects = (lang: 'pt' | 'en') => [
       ? "Sistema de registro e acompanhamento de atividades técnicas (ajustes em ERP, suporte de infraestrutura e automações) para um cliente corporativo, com geração automatizada de resumos semanais e mensais enviados à gestão."
       : "System for logging and tracking technical activities (ERP adjustments, infrastructure support, automations) for a corporate client, with automated weekly and monthly summary reports sent to management.",
     tags: ["React", "Supabase", "Vercel", "TypeScript", "Automação de Relatórios"],
-    github: "https://github.com/Ygor-Silva/registro-atividades-tecnolimp",
     image: "/RegistroAtividades_preview.png"
   },
   {
