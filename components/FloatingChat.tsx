@@ -430,30 +430,15 @@ export default function FloatingChat({ lang = 'pt' }: { lang?: 'pt' | 'en' }) {
               setIsOpen(true);
               resetActivityTimer();
             }}
-            className="fixed bottom-24 right-8 md:bottom-28 md:right-12 w-14 h-14 md:w-16 md:h-16 rounded-full shadow-2xl shadow-cyan-500/30 z-50 flex items-center justify-center group cursor-pointer"
+            className="fixed bottom-20 right-4 md:bottom-28 md:right-12 h-12 md:h-14 rounded-full z-50 flex items-center gap-2.5 pl-3 pr-3 md:pr-5 bg-stone-950/90 border border-cyan-500/50 hover:border-cyan-300 text-cyan-300 shadow-lg shadow-black/40 backdrop-blur-md transition-colors cursor-pointer"
             aria-label={currentT.openChat}
           >
-            {/* Outer spinning orbital ring */}
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ repeat: Infinity, duration: 12, ease: "linear" }}
-              className="absolute inset-[-4px] rounded-full border border-dashed border-cyan-400/50"
-            />
-            {/* Counter-rotating segmented ring */}
-            <motion.div
-              animate={{ rotate: -360 }}
-              transition={{ repeat: Infinity, duration: 8, ease: "linear" }}
-              className="absolute inset-[-8px] rounded-full border border-cyan-500/20 border-t-cyan-400/80 border-b-cyan-400/80"
-            />
-            {/* Core Arc Glow */}
-            <div className="absolute inset-0 rounded-full bg-stone-950/90 border-2 border-cyan-400/80 group-hover:border-cyan-300 group-hover:shadow-[0_0_25px_rgba(34,211,238,0.6)] transition-all flex items-center justify-center backdrop-blur-md">
-              <Bot className="w-6 h-6 text-cyan-400 group-hover:scale-110 transition-transform" />
-              <span className="absolute w-2 h-2 rounded-full bg-cyan-300 animate-ping opacity-75" />
-            </div>
-            {/* Attention-grabbing interactive badge */}
-            <span className="absolute -top-3 -right-2 bg-gradient-to-r from-cyan-400 via-teal-300 to-cyan-300 text-[9.5px] font-sans font-extrabold text-stone-950 px-2.5 py-0.5 rounded-full tracking-tight shadow-[0_0_16px_rgba(34,211,238,0.85)] flex items-center gap-1.5 border border-cyan-100 whitespace-nowrap select-none hover:scale-105 transition-transform">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
-              {lang === 'pt' ? 'Fale com o Ygor.AI' : 'Talk with Ygor.AI'}
+            <span className="relative flex items-center justify-center w-7 h-7">
+              <Bot className="w-6 h-6" />
+              <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400 border border-stone-950" />
+            </span>
+            <span className="hidden md:inline text-sm font-medium text-stone-200 whitespace-nowrap">
+              {lang === 'pt' ? 'Pergunte ao Ygor.AI' : 'Ask Ygor.AI'}
             </span>
           </motion.button>
         )}

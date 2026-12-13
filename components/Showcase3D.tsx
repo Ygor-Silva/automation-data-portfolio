@@ -33,22 +33,22 @@ const getSlides = (lang: Lang): Slide[] => [
     text: lang === 'pt'
       ? 'Oracle → Python → Supabase. Cada área vê só o que pode, com a permissão aplicada no banco.'
       : 'Oracle → Python → Supabase. Each area sees only what it may, enforced in the database.',
-    metric: ['49', lang === 'pt' ? 'migrations versionadas' : 'versioned migrations'],
+    metric: ['100', lang === 'pt' ? 'migrations versionadas' : 'versioned migrations'],
     chips: ['RLS', 'Python', 'E2E'],
     status: lang === 'pt' ? 'Em produção' : 'In production',
     live: true
   },
   {
-    image: '/projects/ferias-coberturas/tela-2.jpg',
-    kicker: lang === 'pt' ? '02 · RH & regras de negócio' : '02 · HR & business rules',
-    title: lang === 'pt' ? 'Férias & Coberturas' : 'Vacation & Coverage',
+    image: '/projects/admissao-digital/tela-4.jpg',
+    kicker: lang === 'pt' ? '02 · RH & documentos' : '02 · HR & documents',
+    title: lang === 'pt' ? 'Admissão Digital' : 'Digital Hiring',
     text: lang === 'pt'
-      ? 'Cobertura sugerida por proximidade e trava de demissão integrada ao ERP via web service.'
-      : 'Proximity-based coverage and a dismissal lock integrated with the ERP via web service.',
-    metric: ['3', lang === 'pt' ? 'empresas atendidas' : 'companies served'],
-    chips: ['SOAP', lang === 'pt' ? 'Geocodificação' : 'Geocoding', 'LGPD'],
-    status: lang === 'pt' ? 'Em desenvolvimento' : 'In development',
-    live: false
+      ? 'O candidato manda os documentos pelo celular, o DP confere um por um e a admissão segue para o ERP por web service.'
+      : 'Candidates send their documents from their phone, HR checks each one and the hiring request goes to the ERP via web service.',
+    metric: ['5', lang === 'pt' ? 'idiomas na página do candidato' : 'languages on the candidate page'],
+    chips: ['SOAP', 'RLS', 'LGPD'],
+    status: lang === 'pt' ? 'Em produção' : 'In production',
+    live: true
   },
   {
     image: '/projects/rodaz/tela-2.jpg',
@@ -132,7 +132,7 @@ export default function Showcase3D({ lang }: { lang: Lang }) {
       <div className="p-2 rounded-lg bg-cyan-950/40 border border-cyan-500/30 text-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.15)]">
         <Boxes className="w-6 h-6" />
       </div>
-      <h2 className="text-3xl md:text-4xl font-black tracking-tight text-white uppercase font-mono">
+      <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white">
         {lang === 'pt' ? 'Sistemas em Destaque' : 'Featured Systems'}
       </h2>
       <div className="h-px flex-1 bg-gradient-to-r from-cyan-400/40 via-cyan-400/10 to-transparent ml-4" />
@@ -187,7 +187,7 @@ export default function Showcase3D({ lang }: { lang: Lang }) {
                 <p className="mt-4 text-stone-400 leading-relaxed max-w-md">{s.text}</p>
                 <div className="mt-6 flex items-end gap-3">
                   <span className="text-5xl md:text-6xl font-black text-cyan-400 leading-none tracking-tight">{s.metric[0]}</span>
-                  <span className="pb-1 text-xs font-mono uppercase tracking-widest text-stone-500">{s.metric[1]}</span>
+                  <span className="pb-1 text-sm text-stone-400">{s.metric[1]}</span>
                 </div>
               </motion.div>
 

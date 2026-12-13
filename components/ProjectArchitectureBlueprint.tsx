@@ -341,7 +341,7 @@ const blueprintsMap: Record<string, ProjectBlueprint> = {
       { id: "db", step: 3, name: "Supabase + RLS por Papel", category: "storage",
         tech: ["PostgreSQL", "RLS", "RPCs security definer", "Edge Function"], protocol: "PostgREST / JWT",
         summary: "Permissão por área, relatório e papel (RH, gestor, TI) aplicada no banco; rate-limit de login por IP e senha temporária.",
-        engineeringRules: ["Gestor não vê CID nem endereço (LGPD)", "49 migrations versionadas e testadas"],
+        engineeringRules: ["Gestor não vê CID nem endereço (LGPD)", "100 migrations versionadas e testadas"],
         slaOrLatency: "Auditoria de segurança: 94%, sem crítico" },
       { id: "ui", step: 4, name: "Portal Web Responsivo", category: "output",
         tech: ["HTML/CSS/JS", "Playwright E2E", "Impressão A4"], protocol: "SPA estática (sem build)",
@@ -436,6 +436,60 @@ const blueprintsMap: Record<string, ProjectBlueprint> = {
         engineeringRules: ["Aceite revogável a qualquer momento", "Arquivo disponível por 24 h"],
         slaOrLatency: "Auditoria de segurança: 89%" }
     ]
+  },
+  "Admissão Digital": {
+    projectTitle: "Admissão Digital",
+    systemName: "HIRING-DOCS-FLOW",
+    architectureType: "Link no celular → Conferência do DP → Web service do ERP → Pasta digital",
+    nodes: [
+      { id: "link", step: 1, name: "Página do Candidato", category: "source",
+        tech: ["Link de uso único", "5 idiomas", "Fotos cifradas no celular"], protocol: "HTTPS + caixa de entrada isolada",
+        summary: "O recrutamento gera um link de 7 dias e manda pelo WhatsApp; o candidato envia as fotos dos documentos e a conta bancária pelo próprio celular.",
+        engineeringRules: ["Foto reduzida e cifrada antes de sair do celular", "Envio abandonado sai da caixa em 6 h"],
+        slaOrLatency: "Link vale 7 dias" },
+      { id: "dp", step: 2, name: "Conferência do DP", category: "processing",
+        tech: ["PostgreSQL + RLS", "3 perfis de acesso", "Visor de documentos"], protocol: "RPC com papel checado no banco",
+        summary: "O DP abre documento por documento e marca Aceito, Falta ou refazer, ou Não precisa, sempre com motivo; o que falta volta ao recrutamento com um link só desses itens.",
+        engineeringRules: ["Solicitação travada no banco até tudo ser aprovado", "Entrevistador não vê nada depois do exame marcado"],
+        slaOrLatency: "Motivo obrigatório" },
+      { id: "erp", step: 3, name: "Solicitação no ERP", category: "storage",
+        tech: ["Python", "SOAP", "Portas próprias no ERP"], protocol: "Web service (nunca escrita direta)",
+        summary: "Um serviço em Python grava a solicitação de admissão pelo web service do ERP e manda o e-mail padrão com o resumo.",
+        engineeringRules: ["Testado em homologação antes da produção", "Cidade fora da lista oficial trava com o motivo"],
+        slaOrLatency: "Fila com registro de cada envio" },
+      { id: "pasta", step: 4, name: "Pasta Digital do Colaborador", category: "output",
+        tech: ["PDF por documento", "Pastas numeradas"], protocol: "Gravação na rede pelo serviço",
+        summary: "Depois de efetivado, o colaborador ganha a pasta com um PDF de cada documento aceito, e os arquivos saem da nuvem.",
+        engineeringRules: ["Arquivos apagados da nuvem depois de copiados", "Em modo de teste até a liberação da rede"],
+        slaOrLatency: "Auditoria de segurança: 95%" }
+    ]
+  },
+  "Quadro de Vagas": {
+    projectTitle: "Quadro de Vagas",
+    systemName: "HEADCOUNT-PLANNER",
+    architectureType: "Pedido na tela → Fila → Web service do ERP → Conferência e e-mail",
+    nodes: [
+      { id: "pedido", step: 1, name: "Pedido de Vaga", category: "source",
+        tech: ["Formulário guiado", "Colar e-mail recebido", "Busca por centro de custo"], protocol: "RPC com papel checado no banco",
+        summary: "O RH abre ou fecha vagas temporárias ou efetivas por local, cargo e mês; pode colar o e-mail do gestor e conferir o que foi entendido antes de gravar.",
+        engineeringRules: ["Avisa quando o posto já está acima do quadro", "Admissão aguardando já conta como vaga ocupada"],
+        slaOrLatency: "Sob demanda" },
+      { id: "fila", step: 2, name: "Fila e Serviço Python", category: "processing",
+        tech: ["Python", "Fila no PostgreSQL"], protocol: "Pedido → resposta",
+        summary: "O serviço pega o pedido na fila e mostra cada etapa na tela: na fila, conferindo o quadro, gravando mês a mês e mandando o e-mail.",
+        engineeringRules: ["Cada etapa aparece na tela enquanto acontece", "Nada é gravado em modo de teste"],
+        slaOrLatency: "Progresso em tempo real" },
+      { id: "erp", step: 3, name: "Gravação no ERP", category: "storage",
+        tech: ["SOAP", "Porta própria no ERP"], protocol: "Web service numa transação",
+        summary: "A porta grava o quadro do mês igual à tela do ERP e o serviço lê de novo para conferir que ficou certo.",
+        engineeringRules: ["Gravado e conferido mês a mês", "Mudança feita direto no ERP aparece em amarelo no histórico"],
+        slaOrLatency: "48 testes E2E" },
+      { id: "email", step: 4, name: "E-mail e Histórico", category: "output",
+        tech: ["E-mail HTML", "Histórico só de inclusão"], protocol: "Fila de e-mail com reenvio",
+        summary: "Quem pediu recebe o e-mail com o número do pedido; toda mudança fica no histórico com quem fez e quem pediu.",
+        engineeringRules: ["Histórico não pode ser editado nem apagado", "Reenvio registrado na linha do tempo"],
+        slaOrLatency: "Exporta para Excel" }
+    ]
   }
 };
 
@@ -444,6 +498,8 @@ blueprintsMap["Billing Documents"] = blueprintsMap["Documentos de Faturamento"];
 blueprintsMap["Rodaz · Fleet Management SaaS"] = blueprintsMap["Rodaz · SaaS de Gestão de Frotas"];
 blueprintsMap["Corporate Reporting Portal"] = blueprintsMap["Portal Corporativo de Relatórios"];
 blueprintsMap["Field App (PWA)"] = blueprintsMap["App de Campo (PWA)"];
+blueprintsMap["Digital Hiring"] = blueprintsMap["Admissão Digital"];
+blueprintsMap["Headcount Planner"] = blueprintsMap["Quadro de Vagas"];
 
 interface ProjectArchitectureBlueprintProps {
   projectTitle: string;

@@ -19,7 +19,10 @@ import {
   ArrowRight,
   Code2,
   Workflow,
-  Factory,
+  Check,
+  Menu,
+  X,
+  Network,
   Trophy,
   ArrowUpRight,
   User,
@@ -30,7 +33,6 @@ import {
   PieChart,
   Maximize2,
   Sparkles,
-  Rocket,
   FileText,
   Activity,
   Layers,
@@ -53,6 +55,7 @@ import { CompanyMarquee } from '../components/CompanyMarquee';
 import ResumeDownloadModal from '../components/ResumeDownloadModal';
 import Showcase3D from '../components/Showcase3D';
 import MagneticDotField from '../components/MagneticDotField';
+import MapaSistemas3D from '../components/MapaSistemas3D';
 import { 
   JarvisDataSpine, 
   Card3D, 
@@ -134,10 +137,10 @@ const ScrollToTop = () => {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.8, y: 20 }}
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 md:bottom-12 md:right-12 p-3 md:p-4 bg-stone-900/90 border border-cyan-500/40 hover:border-cyan-400 text-cyan-400 rounded-full shadow-[0_0_20px_rgba(6,182,212,0.2)] z-50 transition-all group backdrop-blur-md cursor-pointer"
+          className="fixed bottom-5 right-4 md:bottom-12 md:right-12 p-3 bg-stone-900/90 border border-stone-700 hover:border-cyan-400 text-cyan-400 rounded-full shadow-lg shadow-black/40 z-50 transition-all group backdrop-blur-md cursor-pointer"
           aria-label="Voltar ao topo"
         >
-          <ArrowUp className="w-5 h-5 md:w-6 md:h-6 group-hover:-translate-y-1 transition-transform" />
+          <ArrowUp className="w-5 h-5 group-hover:-translate-y-1 transition-transform" />
         </motion.button>
       )}
     </AnimatePresence>
@@ -155,14 +158,14 @@ const SectionHeading = ({ children, icon: Icon }: { children: React.ReactNode, i
   <div className="flex flex-col mb-12">
     <div className="flex items-center gap-3">
       {Icon && (
-        <div className="p-2 rounded-lg bg-cyan-950/40 border border-cyan-500/30 text-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.15)]">
-          <Icon className="w-6 h-6" />
+        <div className="p-2 rounded-lg bg-cyan-950/40 border border-cyan-500/25 text-cyan-400">
+          <Icon className="w-5 h-5" />
         </div>
       )}
-      <h2 className="text-3xl md:text-4xl font-black tracking-tight text-white uppercase font-mono">
+      <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white">
         {children}
       </h2>
-      <div className="h-px flex-1 bg-gradient-to-r from-cyan-400/40 via-cyan-400/10 to-transparent ml-4" />
+      <div className="h-px flex-1 bg-stone-800 ml-4" />
     </div>
   </div>
 );
@@ -364,145 +367,161 @@ const ExperienceItem = ({ company, role, period, description, impact, logo }: an
 
 const translations = {
   pt: {
-    nav: { about: "Sobre", experience: "Carreira", projects: "Projetos", stats: "Métricas", tech: "Dev", contact: "Contato", resume: "Currículo", lang: "EN" },
+    nav: { about: "Sobre", experience: "Carreira", projects: "Projetos", stats: "Métricas", tech: "Stack", contact: "Contato", resume: "Currículo", lang: "EN", menu: "Menu" },
     hero: {
-      availability: "Disponível para novos desafios",
-      specialist: "Especialista em",
-      rpa: "ERP Senior Sapiens",
-      and: "e",
-      dataInsight: "Sistemas Full-Stack com IA (Claude)",
-      description: "Construo sistemas que conectam o ERP ao dia a dia da operação — portais, apps e plataformas SaaS com segurança no banco de dados e IA aplicada — para transformar processos complexos em eficiência mensurável.",
-      viewProjects: "Ver Projetos",
-      downloadCv: "Baixar Currículo",
-      badge: ["Em constante", "evolução"]
+      availability: "Aberto a novas oportunidades",
+      specialist: "Analista e desenvolvedor de sistemas. Trabalho com",
+      rpa: "ERP Senior",
+      and: "e construo",
+      dataInsight: "sistemas web integrados a ele",
+      description: "Portais, apps e um SaaS com a permissão aplicada no banco de dados e testes automatizados. Três deles estão em produção hoje.",
+      viewProjects: "Ver projetos",
+      downloadCv: "Baixar currículo"
     },
     about: {
-      title: "A Jornada",
-      p1: "Minha base técnica não começou diante de uma tela, mas na linha de frente da indústria automotiva. Passei",
-      p1_bold: "5 anos na linha de montagem e inspeção de qualidade na Mercedes-Benz",
-      p2: "Essa vivência consolidou minha visão sistêmica aguçada sob o",
-      p2_italic: "Método Kaizen",
-      p2_rest: ". Aprendi que a eficiência não é apenas sobre rapidez, mas sobre a eliminação metódica de desperdícios, padronização e busca incansável pela melhoria contínua em escala.",
-      p3: "Hoje, atuo na",
+      title: "Sobre",
+      p1: "Comecei na indústria: foram",
+      p1_bold: "quase 4 anos na linha de montagem e na inspeção de qualidade da Mercedes-Benz",
+      p2: "Lá aprendi o",
+      p2_italic: "Kaizen",
+      p2_rest: ": medir, padronizar e ir atrás da causa de cada falha. Uso o mesmo método para entender um processo antes de escrever código.",
+      p3: "Hoje trabalho na",
       p3_bold: "Tecnolimp",
-      p3_mid: "— grupo paranaense com mais de 30 anos de atuação e liderança em facilities e serviços corporativos — como",
-      p3_role: "Analista & Desenvolvedor de Sistemas ERP (Senior Sapiens)",
-      p3_rest: ", atuando na arquitetura de regras de negócio em LSP, customizações SGI, integrações de alta criticidade via APIs e Web Services e no desenvolvimento de sistemas web full-stack (Next.js, Supabase/PostgreSQL, Python) integrados ao ERP.",
-      p4: "Com profundo domínio em",
-      p4_bold: "LLMs (Large Language Models) e Claude (Anthropic)",
-      p4_rest: ", aplico inteligência artificial generativa na automação de processos complexos, orquestração de rotinas e engenharia de contexto. Onde outros veem rotinas lentas ou gargalos operacionais, uno o rigor do ERP à cognição das LLMs para gerar eficiência mensurável e salto de produtividade.",
-      stat1: "Anos Indústria",
-      stat2: "ERP & LLM Focus",
-      quote: "\"A excelência não é um ato isolado, mas a sintonia contínua entre processos, sistemas de gestão e inteligência aplicada.\""
+      p3_mid: ", grupo paranaense de facilities, como",
+      p3_role: "Analista e Desenvolvedor de Sistemas (ERP Senior)",
+      p3_rest: ". Cuido de regras de negócio em LSP, relatórios SGI e integrações por web service, e construo os sistemas web que usam os dados do ERP (Next.js, PostgreSQL/Supabase e Python).",
+      p4: "Uso",
+      p4_bold: "IA no desenvolvimento (Claude Code)",
+      p4_rest: " com regras claras: cada tarefa vai para o modelo do tamanho certo, todo código passa por revisão e nada vai para produção sem teste e auditoria de segurança.",
+      stat1: "anos na indústria automotiva",
+      stat2: "sistemas em produção",
+      howTitle: "Como eu trabalho",
+      how: ["O ERP só é lido; gravação, só por web service", "Permissão no banco de dados, não só na tela", "Teste automático antes de cada publicação"]
     },
     experience: {
-      title: "Experiência & Resultados",
+      title: "Experiência",
       page: "Página",
       of: "de",
       prev: "Anterior",
-      next: "Próximo"
+      next: "Próxima"
     },
     projects: {
-      title: "Projetos de Inovação",
-      subtitle: "Sistemas, dados e IA aplicados a problemas reais",
-      note: "Nota: todos os dados exibidos nas telas são fictícios ou anonimizados (LGPD). Projetos corporativos são apresentados sem identificar a empresa ou seus colaboradores.",
-      empty: "Nenhum projeto encontrado nesta categoria.",
+      title: "Projetos",
+      subtitle: "O que construí, com o status real de cada um",
+      note: "Os dados das telas são fictícios ou anonimizados (LGPD). Projetos de empresa aparecem sem o nome da empresa ou de colaboradores.",
+      empty: "Nenhum projeto nesta categoria.",
       all: "Todos"
     },
+    map: {
+      title: "Como os sistemas se conectam",
+      subtitle: "O ERP fica no centro e só é lido. Serviços em Python levam os dados para o PostgreSQL, cada sistema vê só o que o papel do usuário permite, e o que precisa voltar ao ERP vai por web service.",
+      hint: "Arraste para girar · clique num sistema",
+      read: "leitura",
+      write: "gravação no ERP",
+      isNew: "novo"
+    },
     stats: {
-      title: "Estatísticas de Projetos",
-      subtitle: "Distribuição e volume de entregas por categoria técnica",
-      clickToFilter: "Clique no gráfico ou card para filtrar",
-      chartTitle: "Distribuição por Categoria",
+      title: "Projetos em números",
+      subtitle: "Quantidade de projetos por categoria",
+      clickToFilter: "Clique numa barra ou num card para filtrar",
+      chartTitle: "Projetos por categoria",
       systems: "Sistemas",
       dashboards: "Dashboards",
       automation: "Automação",
-      total: "Total de Projetos",
+      total: "Total de projetos",
       share: "do total",
-      allCategories: "Todas as categorias ativas",
-      yAxisLabel: "Eixo Y: Quantidade de Projetos",
-      totalDeliverables: "entregas catalogadas",
+      allCategories: "Todas as categorias",
+      yAxisLabel: "Eixo Y: quantidade de projetos",
+      totalDeliverables: "projetos no catálogo",
       ctaFilter: "Filtrar no catálogo"
     },
     skills: {
-      title: "Stack Tecnológica"
+      title: "Stack"
     },
     contact: {
-      title_1: "VAMOS OTIMIZAR",
-      title_2: "SEU NEGÓCIO?",
+      title: "Vamos conversar?",
+      subtitle: "Respondo por e-mail e pelo LinkedIn.",
       email: "E-mail",
-      footer: "© 2026 Ygor Teixeira • Built with precision & code"
+      footer: "© 2026 Ygor Teixeira · Curitiba, PR"
     }
   },
   en: {
-    nav: { about: "About", experience: "Career", projects: "Projects", stats: "Stats", tech: "Tech", contact: "Contact", resume: "Resume", lang: "PT" },
+    nav: { about: "About", experience: "Career", projects: "Projects", stats: "Numbers", tech: "Stack", contact: "Contact", resume: "Resume", lang: "PT", menu: "Menu" },
     hero: {
-      availability: "Available for new challenges",
-      specialist: "Specialist in",
-      rpa: "Senior ERP Sapiens",
-      and: "and",
-      dataInsight: "Full-Stack Systems with AI (Claude)",
-      description: "I build systems that connect the ERP to day-to-day operations — portals, apps and SaaS platforms with database-level security and applied AI — turning complex processes into measurable efficiency.",
-      viewProjects: "View Projects",
-      downloadCv: "Download CV",
-      badge: ["Constantly", "evolving"]
+      availability: "Open to new opportunities",
+      specialist: "Systems analyst and developer. I work with the",
+      rpa: "Senior ERP",
+      and: "and build",
+      dataInsight: "web systems on top of it",
+      description: "Portals, apps and a SaaS with database-level permissions and automated tests. Three of them are in production today.",
+      viewProjects: "View projects",
+      downloadCv: "Download resume"
     },
     about: {
-      title: "The Journey",
-      p1: "My technical foundation didn't start behind a monitor, but on the automotive assembly line. I spent",
-      p1_bold: "5 years on the assembly and quality inspection line at Mercedes-Benz",
-      p2: "This experience forged my sharp systemic vision under the",
-      p2_italic: "Kaizen Method",
-      p2_rest: ". I learned that efficiency isn't just about speed, but the methodical elimination of waste, standardization, and relentless pursuit of continuous improvement at scale.",
-      p3: "Today, I work at",
+      title: "About",
+      p1: "I started in manufacturing: I spent",
+      p1_bold: "almost 4 years on the assembly line and in quality inspection at Mercedes-Benz",
+      p2: "That is where I learned",
+      p2_italic: "Kaizen",
+      p2_rest: ": measure, standardize and go after the cause of each failure. I use the same method to understand a process before writing code.",
+      p3: "Today I work at",
       p3_bold: "Tecnolimp",
-      p3_mid: "— a leading Brazilian group with over 30 years of excellence in facilities and corporate services — as a",
-      p3_role: "Systems & ERP (Senior Sapiens) Developer Analyst",
-      p3_rest: ", architecting LSP business rules, SGI customizations, mission-critical integrations via APIs and Web Services, and building full-stack web systems (Next.js, Supabase/PostgreSQL, Python) integrated with the ERP.",
-      p4: "With deep expertise in",
-      p4_bold: "Large Language Models (LLMs) and Anthropic's Claude",
-      p4_rest: ", I deploy generative AI to automate complex processes, orchestrate workflows, and engineer context. Where others see manual friction or operational bottlenecks, I bridge ERP robustness with LLM cognition to deliver measurable efficiency and productivity leaps.",
-      stat1: "Years Industrial",
-      stat2: "ERP & LLM Focus",
-      quote: "\"Excellence is not an isolated act, but the continuous harmony between processes, enterprise systems, and applied intelligence.\""
+      p3_mid: ", a facilities group in Paraná, Brazil, as a",
+      p3_role: "Systems Analyst and Developer (Senior ERP)",
+      p3_rest: ". I handle LSP business rules, SGI reports and web service integrations, and I build the web systems that use the ERP data (Next.js, PostgreSQL/Supabase and Python).",
+      p4: "I use",
+      p4_bold: "AI for development (Claude Code)",
+      p4_rest: " with clear rules: each task goes to the right-sized model, all code gets reviewed and nothing reaches production without tests and a security audit.",
+      stat1: "years in the auto industry",
+      stat2: "systems in production",
+      howTitle: "How I work",
+      how: ["The ERP is read-only; writes go through web services", "Permissions in the database, not just the screen", "Automated tests before every release"]
     },
     experience: {
-      title: "Experience & Results",
+      title: "Experience",
       page: "Page",
       of: "of",
       prev: "Previous",
       next: "Next"
     },
     projects: {
-      title: "Innovation Projects",
-      subtitle: "Systems, data and AI applied to real problems",
-      note: "Note: all data shown in screenshots is fictitious or anonymized (LGPD). Corporate projects are presented without identifying the company or its employees.",
-      empty: "No projects found in this category.",
+      title: "Projects",
+      subtitle: "What I built, with each one's real status",
+      note: "Screen data is fictitious or anonymized (LGPD). Company projects are shown without the company's or employees' names.",
+      empty: "No projects in this category.",
       all: "All"
     },
+    map: {
+      title: "How the systems connect",
+      subtitle: "The ERP sits in the middle and is only read. Python services move the data to PostgreSQL, each system sees only what the user's role allows, and anything that goes back to the ERP uses a web service.",
+      hint: "Drag to rotate · click a system",
+      read: "read",
+      write: "ERP write",
+      isNew: "new"
+    },
     stats: {
-      title: "Project Statistics",
-      subtitle: "Distribution and volume of deliverables by technical category",
-      clickToFilter: "Click chart or card to filter",
-      chartTitle: "Distribution by Category",
+      title: "Projects in numbers",
+      subtitle: "Number of projects by category",
+      clickToFilter: "Click a bar or card to filter",
+      chartTitle: "Projects by category",
       systems: "Systems",
       dashboards: "Dashboards",
       automation: "Automation",
-      total: "Total Projects",
+      total: "Total projects",
       share: "of total",
-      allCategories: "All active categories",
-      yAxisLabel: "Y Axis: Project Count",
-      totalDeliverables: "cataloged deliverables",
+      allCategories: "All categories",
+      yAxisLabel: "Y axis: number of projects",
+      totalDeliverables: "projects in the catalog",
       ctaFilter: "Filter in catalog"
     },
     skills: {
-      title: "Tech Stack"
+      title: "Stack"
     },
     contact: {
-      title_1: "LET'S OPTIMIZE",
-      title_2: "YOUR BUSINESS?",
+      title: "Let's talk?",
+      subtitle: "I reply by email and on LinkedIn.",
       email: "Email",
-      footer: "© 2026 Ygor Teixeira • Built with precision & code"
+      footer: "© 2026 Ygor Teixeira · Curitiba, Brazil"
     }
   }
 };
@@ -510,40 +529,40 @@ const translations = {
 const getExperiences = (lang: 'pt' | 'en') => {
   return [
     {
-      period: lang === 'pt' ? "Set/2026 – Atualmente" : "Sep/2026 – Present",
+      period: lang === 'pt' ? "Set/2026 – atual" : "Sep/2026 – present",
       company: "Tecnolimp",
-      role: lang === 'pt' ? "Analista & Dev de Sistemas (ERP Senior Sapiens)" : "Systems & ERP Developer Analyst (Senior Sapiens)",
+      role: lang === 'pt' ? "Analista e Desenvolvedor de Sistemas (ERP Senior)" : "Systems Analyst and Developer (Senior ERP)",
       logo: "/tecnolimp_square.svg",
       description: lang === 'pt'
-        ? "Analista e Desenvolvedor de Sistemas na matriz da Tecnolimp (30+ anos em facilities e terceirização). Sustento e evoluo o ERP Senior (Sapiens) — regras de negócio em LSP, relatórios SGI e integrações REST/SOAP — e construo sistemas web integrados a ele: portal corporativo de relatórios com permissão no banco (RLS), gestão de férias e coberturas com trava de demissão via web service, app PWA de registro em campo e um SaaS multi-tenant de frotas com 109 testes automatizados. Padronizei o desenvolvimento com IA (Claude Code: subagentes, skills e auditoria de segurança em 12 riscos)."
-        : "Systems & ERP Developer Analyst at Tecnolimp headquarters (30+ years in facilities and outsourcing). I maintain and evolve the Senior ERP (Sapiens) — LSP business rules, SGI reports and REST/SOAP integrations — and build web systems integrated with it: a corporate reporting portal with database-level permissions (RLS), a vacation & coverage planner that blocks dismissals via web service, a field-registration PWA and a multi-tenant fleet SaaS with 109 automated tests. I standardized AI-assisted development (Claude Code: subagents, skills and a 12-risk security audit).",
+        ? "Sustento e evoluo o ERP Senior (Sapiens): regras de negócio em LSP, relatórios SGI e integrações por web service. Construo os sistemas web ligados a ele: portal de relatórios, admissão digital, quadro de vagas, férias e coberturas, documentos de faturamento e um app de campo, todos com a permissão aplicada no banco e testes automatizados. Também padronizei o uso de IA no desenvolvimento (Claude Code), com revisão de código e auditoria de segurança."
+        : "I maintain and evolve the Senior ERP (Sapiens): LSP business rules, SGI reports and web service integrations. I build the web systems connected to it: a reporting portal, digital hiring, a headcount planner, vacation and coverage planning, billing documents and a field app, all with database-level permissions and automated tests. I also standardized AI-assisted development (Claude Code), with code review and security audits.",
       impact: lang === 'pt'
-        ? ["ERP Senior Sapiens (LSP/SGI)", "Sistemas Full-Stack + ERP", "Segurança no banco (RLS)", "IA aplicada (Claude)"]
-        : ["Senior ERP Sapiens (LSP/SGI)", "Full-Stack Systems + ERP", "Database Security (RLS)", "Applied AI (Claude)"]
+        ? ["ERP Senior (LSP/SGI)", "3 sistemas em produção", "Permissão no banco (RLS)", "IA com revisão (Claude Code)"]
+        : ["Senior ERP (LSP/SGI)", "3 systems in production", "Database permissions (RLS)", "AI with review (Claude Code)"]
     },
     {
       period: lang === 'pt' ? "Dez/2025 – Jul/2026" : "Dec/2025 – Jul/2026",
       company: "Livrarias Curitiba",
-      role: lang === 'pt' ? "Analista de Sistemas Pleno" : "Mid-level Systems Analyst",
+      role: lang === 'pt' ? "Analista de Sistemas Pleno" : "Systems Analyst",
       logo: "/livrarias-curitiba.png",
-      description: lang === 'pt' 
-        ? "Atuação direta na arquitetura e customização avançada de regras de negócio no ERP Senior (LSP/SGI), incluindo relatórios e interfaces customizadas. Responsável por desenvolver e manter fluxos de integração escaláveis via Web Services e APIs (REST/SOAP). Além disso, gerencio tecnicamente a infraestrutura de sistemas PDV em ambiente Linux, focando em estabilidade e suporte N3 para operações críticas da rede."
-        : "Direct involvement in the architecture and advanced customization of business rules in Senior ERP (LSP/SGI), including customized reports and interfaces. Responsible for developing and maintaining scalable integration flows via Web Services and APIs (REST/SOAP). Additionally, I technically manage the POS systems infrastructure in a Linux environment, focusing on stability and L3 support for critical network operations.",
-      impact: lang === 'pt' 
-        ? ["Arquitetura de Integrações ERP", "Alta Disponibilidade PDVs (Linux)"]
-        : ["ERP Integrations Architecture", "High Availability POS (Linux)"]
+      description: lang === 'pt'
+        ? "Sustentação do ERP Senior nos módulos Gestão Empresarial e Vetorh: incidentes, regras de negócio em LSP, relatórios e telas SGI. Queries e transações em PL/SQL (Oracle) para investigar inconsistências, integrações com fornecedores por web service e APIs, e suporte aos PDVs em Linux."
+        : "Senior ERP support in the Business Management and Vetorh modules: incidents, LSP business rules, SGI reports and screens. PL/SQL (Oracle) queries and transactions to track down inconsistencies, supplier integrations through web services and APIs, and support for Linux POS terminals.",
+      impact: lang === 'pt'
+        ? ["ERP Senior (LSP/SGI)", "PL/SQL (Oracle)", "PDVs em Linux"]
+        : ["Senior ERP (LSP/SGI)", "PL/SQL (Oracle)", "Linux POS"]
     },
     {
       period: lang === 'pt' ? "Abr/2025 – Dez/2025" : "Apr/2025 – Dec/2025",
       company: "Hepta Tecnologia",
-      role: "Ticket Operations Manager / BI Analyst",
+      role: lang === 'pt' ? "Analista de Sistemas Pleno / Suporte Especializado" : "Systems Analyst / Specialized Support",
       logo: "/Logo-hepta.png",
       description: lang === 'pt'
-        ? "Liderança técnica em Business Intelligence desenvolvendo soluções analíticas com Power BI para monitoramento de SLAs e KPIs operacionais. Engenharia de dados envolvendo modelagem, DAX e consultas SQL complexas. O mapeamento visual das métricas impulsionou a tomada de decisões logísticas, otimização de rotas de atendimento e reduziu substancialmente o volume de chamados de reincidência."
-        : "Technical leadership in Business Intelligence developing analytical solutions with Power BI to monitor SLAs and operational KPIs. Data engineering involving modeling, DAX and complex SQL queries. Visual mapping of metrics drove logistical decision-making, optimized service routes and substantially reduced the volume of recurrent support tickets.",
+        ? "Dashboards em Power BI (DAX, Power Query) para acompanhar SLAs e KPIs de 8 clientes estratégicos. Atendimento de incidentes em processo ITSM com 98% de cumprimento de SLA, e análise do histórico de chamados que reduziu em 20% os incidentes repetidos. Extração do Jira por SQL e JQL, tratada em Python, no lugar dos relatórios manuais."
+        : "Power BI dashboards (DAX, Power Query) tracking SLAs and KPIs for 8 key clients. Incident handling in an ITSM process with 98% SLA compliance, plus an analysis of ticket history that cut repeat incidents by 20%. Jira data pulled with SQL and JQL and processed in Python, replacing manual reports.",
       impact: lang === 'pt'
-        ? ["15% melhoria em resoluções", "Geração de Insights Logísticos"]
-        : ["15% improvement in resolutions", "Logistics Insights Generation"]
+        ? ["98% de SLA cumprido", "20% menos incidentes repetidos", "Resolução 15% mais rápida"]
+        : ["98% SLA compliance", "20% fewer repeat incidents", "15% faster resolution"]
     },
     {
       period: lang === 'pt' ? "Ago/2023 – Abr/2025" : "Aug/2023 – Apr/2025",
@@ -551,23 +570,23 @@ const getExperiences = (lang: 'pt' | 'en') => {
       role: "Ticket Operations Manager",
       logo: "/logo-cadmus.png",
       description: lang === 'pt'
-        ? "Orquestração e resolução ágil de incidentes complexos de infraestrutura e sistemas corporativos. Implementei fluxos de automação de triagem e mapeamento de problemas utilizando Jira Software, incluindo automações em JQL e integrações de processos. Administração e governança de acessos via Microsoft Active Directory (AD), reduzindo o MTTR (Mean Time to Repair) geral da central de serviços."
-        : "Orchestration and agile resolution of complex corporate infrastructure and systems incidents. I implemented screening automation workflows and problem mapping using Jira Software, including JQL automations and process integrations. Access administration and governance via Microsoft Active Directory (AD), reducing the overall MTTR (Mean Time to Repair) of the service desk.",
+        ? "Triagem e resolução de incidentes de infraestrutura e sistemas no Jira Software, com automações em JQL e análise dos dados de atendimento para achar tendências e melhorar o processo. Administração de acessos no Active Directory."
+        : "Triage and resolution of infrastructure and systems incidents in Jira Software, with JQL automations and analysis of support data to spot trends and improve the process. Access administration in Active Directory.",
       impact: lang === 'pt'
-        ? ["Automação de Triagem via Jira", "Redução de MTTR Global"]
-        : ["Triage Automation via Jira", "Global MTTR Reduction"]
+        ? ["Jira Software (JQL)", "Active Directory"]
+        : ["Jira Software (JQL)", "Active Directory"]
     },
     {
-      period: lang === 'pt' ? "Maio/2019 – Mar/2023" : "May/2019 – Mar/2023",
+      period: lang === 'pt' ? "Mai/2019 – Mar/2023" : "May/2019 – Mar/2023",
       company: "Mercedes-Benz",
       role: lang === 'pt' ? "Operador de Produção (Qualidade)" : "Production Operator (Quality)",
       logo: "/mercedes_logo.png",
       description: lang === 'pt'
-        ? "Construção de uma base sólida em metodologias ágeis e processos escaláveis através da cultura Kaizen de melhoria contínua. Foco rigoroso na garantia de qualidade global da montagem de motores para exportação. A visão sistêmica, o detalhismo de inspeção e o raciocínio em identificar pontos de falha no pipeline logístico se tornaram os alicerces da minha transição estratégica para a análise de sistemas e desenvolvimento tech."
-        : "Building a solid foundation in agile methodologies and scalable processes through the Kaizen culture of continuous improvement. Strict focus on global quality assurance of engine assembly for export. The systemic vision, detailed inspection and reasoning in identifying points of failure in the logistics pipeline became the foundation of my strategic transition to systems analysis and tech development.",
+        ? "Conferência de qualidade de motores para exportação, com melhoria contínua (Kaizen). Foi onde aprendi a padronizar, medir e procurar a causa de cada falha, o que levo hoje para a análise de sistemas."
+        : "Quality checks on export engines, with continuous improvement (Kaizen). It is where I learned to standardize, measure and look for the cause of each failure, which I now bring to systems analysis.",
       impact: lang === 'pt'
-        ? ["Cultura Kaizen / Lean", "Raciocínio Sistêmico em Escala"]
-        : ["Kaizen / Lean Culture", "Systemic Reasoning at Scale"]
+        ? ["Kaizen / Lean", "Inspeção de qualidade"]
+        : ["Kaizen / Lean", "Quality inspection"]
     }
   ];
 };
@@ -588,10 +607,30 @@ const getProjects = (lang: 'pt' | 'en') => [
     title: lang === 'pt' ? "Portal Corporativo de Relatórios" : "Corporate Reporting Portal",
     status: lang === 'pt' ? "Em produção" : "In production",
     description: lang === 'pt'
-      ? "Login único para os relatórios gerenciais de RH, Financeiro, Operações e TI de um grupo de facilities. Workers Python leem o ERP Oracle (Senior) em modo somente leitura e publicam por fila no Supabase; a permissão por área, relatório e papel é aplicada no banco (RLS). Inclui painel de desligamentos por centro de custo, base de conhecimento com busca tolerante a erros e 49 migrations versionadas com testes E2E."
-      : "Single sign-on hub for HR, Finance, Operations and IT reports in a facilities group. Python workers read the Oracle ERP (Senior) in read-only mode and publish through a queue to Supabase; permissions by area, report and role are enforced in the database (RLS). Includes a turnover dashboard by cost center, a typo-tolerant knowledge base and 49 versioned migrations covered by E2E tests.",
+      ? "Login único para os relatórios gerenciais de RH, Financeiro, Operações e TI de um grupo de facilities. Workers Python leem o ERP Oracle (Senior) em modo somente leitura e publicam por fila no Supabase; a permissão por área, relatório e papel é aplicada no banco (RLS). São 14 relatórios, entre eles desligamentos por centro de custo, períodos de férias, afastamentos por colaborador, liberação de holerites e remessa bancária. Cada usuário vê só as empresas liberadas para ele. 100 migrations versionadas, com testes E2E e de tela em 390 px."
+      : "Single sign-on hub for HR, Finance, Operations and IT reports in a facilities group. Python workers read the Oracle ERP (Senior) in read-only mode and publish through a queue to Supabase; permissions by area, report and role are enforced in the database (RLS). There are 14 reports, including turnover by cost center, vacation periods, leave by employee, payslip release and bank remittance. Each user only sees the companies granted to them. 100 versioned migrations, covered by E2E and 390 px layout tests.",
     tags: ["Python", "Oracle", "Supabase", "PostgreSQL (RLS)", "JavaScript", "Playwright", "LGPD"],
     images: ["/projects/portal-relatorios/capa.jpg", "/projects/portal-relatorios/tela-1.jpg", "/projects/portal-relatorios/tela-2.jpg", "/projects/portal-relatorios/tela-3.jpg", "/projects/portal-relatorios/tela-4.jpg"]
+  },
+  {
+    category: lang === 'pt' ? "Sistemas" : "Systems",
+    title: lang === 'pt' ? "Admissão Digital" : "Digital Hiring",
+    status: lang === 'pt' ? "Em produção" : "In production",
+    description: lang === 'pt'
+      ? "O candidato recebe um link pelo WhatsApp e manda as fotos dos documentos e a conta bancária pelo celular, numa página em 5 idiomas. As fotos são reduzidas e cifradas no próprio aparelho. O DP confere documento por documento (aceito, refazer ou não precisa, sempre com motivo) e só depois disso a solicitação de admissão é liberada e gravada no ERP por web service. Três perfis de acesso (entrevistador, recrutamento e DP) aplicados no banco. Auditoria de segurança com nível de 95%."
+      : "Candidates get a link on WhatsApp and send photos of their documents and bank details from their phone, on a page available in 5 languages. Photos are resized and encrypted on the device. HR checks each document (accepted, redo or not needed, always with a reason) and only then is the hiring request released and written to the ERP via web service. Three access profiles (interviewer, recruiting and HR) enforced in the database. Security audit scored at 95%.",
+    tags: ["PostgreSQL (RLS)", "Supabase", "Python", "SOAP", "JavaScript", "Playwright", "LGPD"],
+    images: ["/projects/admissao-digital/capa.jpg", "/projects/admissao-digital/tela-1.jpg", "/projects/admissao-digital/tela-2.jpg", "/projects/admissao-digital/tela-3.jpg", "/projects/admissao-digital/tela-4.jpg"]
+  },
+  {
+    category: lang === 'pt' ? "Sistemas" : "Systems",
+    title: lang === 'pt' ? "Quadro de Vagas" : "Headcount Planner",
+    status: lang === 'pt' ? "Em produção" : "In production",
+    description: lang === 'pt'
+      ? "Abre e fecha vagas temporárias e efetivas no quadro de lotação do ERP sem entrar no ERP. O RH pode colar o e-mail do gestor e conferir o que foi entendido antes de gravar; a tela avisa quando o posto já está acima do quadro. Um serviço em Python grava mês a mês por web service, confere o que ficou gravado e manda o e-mail para quem pediu. Todo o histórico fica registrado, inclusive mudanças feitas direto no ERP. 48 testes E2E."
+      : "Opens and closes temporary and permanent positions in the ERP headcount plan without opening the ERP. HR can paste the manager's email and review what was understood before saving; the screen warns when a post is already over headcount. A Python service writes month by month via web service, checks what was saved and emails the requester. Every change is logged, including changes made directly in the ERP. 48 E2E tests.",
+    tags: ["PostgreSQL (RLS)", "Supabase", "Python", "SOAP", "E-mail HTML", "Playwright"],
+    images: ["/projects/quadro-vagas/capa.jpg", "/projects/quadro-vagas/tela-1.jpg", "/projects/quadro-vagas/tela-2.jpg", "/projects/quadro-vagas/tela-3.jpg", "/projects/quadro-vagas/tela-4.jpg", "/projects/quadro-vagas/tela-5.jpg"]
   },
   {
     category: lang === 'pt' ? "Sistemas" : "Systems",
@@ -645,22 +684,22 @@ const getProjects = (lang: 'pt' | 'en') => [
   },
   {
     category: "Dashboards",
-    title: "Pipeline de Dados e BI Financeiro",
+    title: lang === 'pt' ? "Pipeline de Dados Financeiro" : "Financial Data Pipeline",
     description: lang === 'pt'
-      ? "Pipeline ETL em Python para ingestão de arquivos bancários (CNAB240) em Oracle, com deduplicação em três camadas e validação exata contra os totais do arquivo. Estruturação da camada de dados que alimenta o dashboard de KPIs financeiros (Looker Studio)."
-      : "Python ETL pipeline for banking file ingestion (CNAB240) into Oracle, with three-tier deduplication and exact validation against file totals. Structuring data layer powering financial KPI dashboards (Looker Studio).",
+      ? "Pipeline ETL em Python que carrega os arquivos de retorno bancário (CNAB240) no Oracle, com deduplicação em três camadas e conferência exata com os totais do arquivo. Alimenta a camada de dados do painel de KPIs financeiros (Looker Studio)."
+      : "Python ETL pipeline that loads bank files (CNAB240) into Oracle, with three-layer deduplication and an exact check against the file totals. It feeds the data layer behind the financial KPI dashboard (Looker Studio).",
     tags: ["Python (Pandas)", "Oracle (PL/SQL)", "CNAB240", "ETL Batch", "Looker Studio"],
     github: "https://www.linkedin.com/in/ygor-silva-developer/",
     githubIcon: Linkedin,
-    image: "/tecnolimp_brand.png"
+    image: "/projects/pipeline-dados/capa.jpg"
   },
   {
     category: lang === 'pt' ? "Sistemas" : "Systems",
     title: "AuraDocs",
     description: lang === 'pt' 
-      ? "Acelerador de produtividade que aborda a busca lenta em sistemas de documentação complexos. Utiliza IA (Gemini) para sintetizar manuais extensos."
-      : "Productivity accelerator that addresses slow searches in complex documentation systems. Uses AI (Gemini) to synthesize extensive manuals.",
-    tags: ["Gemini Pro", "Supabase", "TypeScript", "AI Analysis"],
+      ? "Busca em manuais longos com resumo por IA (Gemini), para achar a resposta sem ler o documento inteiro."
+      : "Search across long manuals with AI summaries (Gemini), so you find the answer without reading the whole document.",
+    tags: ["Gemini", "Supabase", "TypeScript"],
     link: "https://docu-aura-spark.lovable.app",
     github: "https://docu-aura-spark.lovable.app",
     image: "/auradocs-preview-real.png"
@@ -679,9 +718,9 @@ const getProjects = (lang: 'pt' | 'en') => [
     category: lang === 'pt' ? "Sistemas" : "Systems",
     title: "Kerdos",
     description: lang === 'pt'
-      ? "Assistente financeiro pessoal especializado e inteligência de saldos com uma interface cyberpunk imersiva. Otimiza o controle de fluxos de caixa, conciliações e relatórios dinâmicos."
-      : "Specialized personal financial assistant and balance intelligence with an immersive cyberpunk interface. Optimizes cash flow controls, reconciliations, and dynamic reports.",
-    tags: ["Next.js", "Tailwind CSS", "TypeScript", "UX/UI Cyberpunk", "Financial Intelligence"],
+      ? "Assistente financeiro pessoal: saldo, fluxo de caixa, conciliação e relatórios em uma tela."
+      : "Personal finance assistant: balance, cash flow, reconciliation and reports on one screen.",
+    tags: ["Next.js", "Tailwind CSS", "TypeScript"],
     github: "https://github.com/Ygor-Silva/kerdos__",
     image: "/Kerdos_preview.png"
   },
@@ -689,8 +728,8 @@ const getProjects = (lang: 'pt' | 'en') => [
     category: lang === 'pt' ? "Sistemas" : "Systems",
     title: "DivCom",
     description: lang === 'pt'
-      ? "Descomplica a rotina de profissionais comissionados em salões de beleza. Cálculo automático de comissões e relatórios de faturamento."
-      : "Simplifies the routine of commissioned professionals in beauty salons. Automatic calculation of commissions and billing reports.",
+      ? "Para profissionais comissionados de salão de beleza: calcula as comissões e gera o relatório de faturamento."
+      : "For commissioned beauty-salon professionals: calculates commissions and builds the billing report.",
     tags: ["Next.js", "PostgreSQL", "Auth", "Tailwind"],
     link: "https://divcom-101.vercel.app/login",
     github: "https://github.com/Ygor-Silva/DivCom",
@@ -700,9 +739,9 @@ const getProjects = (lang: 'pt' | 'en') => [
     category: lang === 'pt' ? "Sistemas" : "Systems",
     title: "CondoFlow",
     description: lang === 'pt'
-      ? "Resolve a gestão ineficiente e baseada em papel. Centraliza fluxos operacionais de condomínios, automatizando rotinas administrativas."
-      : "Solves inefficient, paper-based management. Centralizes condominium operational flows, automating administrative routines.",
-    tags: ["React", "Firebase", "State Management", "UI/UX"],
+      ? "Gestão de condomínio sem papel: centraliza a operação e automatiza as rotinas administrativas."
+      : "Paperless condo management: brings operations together and automates admin routines.",
+    tags: ["React", "Firebase"],
     link: "https://condo-flow-eta.vercel.app",
     github: "https://github.com/Ygor-Silva/CondoFlow",
     image: "/CondoFlow_preview.png"
@@ -711,9 +750,9 @@ const getProjects = (lang: 'pt' | 'en') => [
     category: lang === 'pt' ? "Sistemas" : "Systems",
     title: "NexoFin",
     description: lang === 'pt'
-      ? "Dashboard analítico robusto que consolida streams de dados para oferecer controle direto sobre KPIs vitais e apoiar a rápida tomada de decisão."
-      : "Robust analytical dashboard that consolidates data streams to offer direct control over vital KPIs and support rapid decision-making.",
-    tags: ["Data Viz", "Node.js", "Financial API", "Auth"],
+      ? "Painel financeiro que junta dados de várias fontes para acompanhar os principais indicadores."
+      : "Finance dashboard that brings data from several sources together to track the key indicators.",
+    tags: ["Node.js", "Auth", "Data Viz"],
     link: "https://nexo-fin.vercel.app/auth",
     github: "https://github.com/Ygor-Silva/NexoFin",
     image: "/NexoFin_preview.png"
@@ -722,8 +761,8 @@ const getProjects = (lang: 'pt' | 'en') => [
     category: "Dashboards",
     title: "BI Operation Dashboard",
     description: lang === 'pt'
-      ? "Reduziu um overhead massivo de relatórios manuais. Automação completa de painéis operacionais fluídos e KPIs em tempo real."
-      : "Reduced massive manual reporting overhead. Full automation of fluid operational panels and real-time KPIs.",
+      ? "Painéis operacionais em Power BI que substituíram relatórios montados à mão, com os KPIs atualizados automaticamente."
+      : "Power BI operational dashboards that replaced hand-built reports, with KPIs refreshed automatically.",
     tags: ["Power BI", "SQL", "DAX", "Python"],
     github: "https://www.linkedin.com/feed/update/urn:li:activity:7379670470251528192/",
     githubIcon: Linkedin,
@@ -733,8 +772,8 @@ const getProjects = (lang: 'pt' | 'en') => [
     category: lang === 'pt' ? "Automação" : "Automation",
     title: lang === 'pt' ? "Bot Suporte N1/N2" : "L1/L2 Support Bot",
     description: lang === 'pt'
-      ? "Supera gargalos de triagem inicial. Robô de atendimento que centraliza e qualifica incidentes, diminuindo o TME e o MTTR."
-      : "Overcomes initial triage bottlenecks. Service robot that centralizes and qualifies incidents, decreasing AHT and MTTR.",
+      ? "Robô no Teams que recebe e classifica os chamados antes do analista, reduzindo o tempo de espera (TME) e de solução (MTTR)."
+      : "Teams bot that receives and classifies tickets before an analyst picks them up, cutting wait time (AHT) and resolution time (MTTR).",
     tags: ["Power Automate", "Teams API", "Python"],
     github: "https://www.linkedin.com/feed/update/urn:li:activity:7384978331571548160/",
     githubIcon: Linkedin,
@@ -744,8 +783,8 @@ const getProjects = (lang: 'pt' | 'en') => [
     category: "Dashboards",
     title: lang === 'pt' ? "Relatório Gerencial Servicedesk N1" : "L1 Servicedesk Managerial Report",
     description: lang === 'pt'
-      ? "Análise anual detalhada da operação de servicedesk N1, com extração automatizada via Jira API. Visão holística da produtividade e ISPs."
-      : "Detailed annual analysis of L1 servicedesk operation, with automated extraction via Jira API. Holistic view of productivity and SLAs.",
+      ? "Análise anual da operação de service desk N1, com os dados extraídos do Jira pela API: produtividade e SLAs."
+      : "Annual analysis of the L1 service desk, with data pulled from Jira through the API: productivity and SLAs.",
     tags: ["Jira API", "Data Analytics", "Dashboards", "JQL"],
     github: "https://www.linkedin.com/in/ygor-silva-developer/",
     githubIcon: Linkedin,
@@ -761,9 +800,9 @@ const getProjects = (lang: 'pt' | 'en') => [
     category: "Dashboards",
     title: lang === 'pt' ? "Monitoramento SLA Teams (N1)" : "Teams SLA Monitoring (L1)",
     description: lang === 'pt'
-      ? "Dash operacional estratégico para monitoramento de SLAs em canais do Microsoft Teams. Focado em garantir resposta rápida em menos de 1h."
-      : "Strategic operational dash for SLA monitoring in Microsoft Teams channels. Focused on ensuring quick response in under 1h.",
-    tags: ["Jira", "MS Teams", "Real-time Monitoring", "SLA"],
+      ? "Painel que acompanha o SLA dos chamados abertos pelo Microsoft Teams, com meta de resposta em menos de 1 h."
+      : "Dashboard tracking the SLA of tickets opened through Microsoft Teams, targeting a response in under 1 hour.",
+    tags: ["Jira", "MS Teams", "SLA"],
     github: "https://www.linkedin.com/in/ygor-silva-developer/",
     githubIcon: Linkedin,
     image: "/dash-teams/dash-teams.jpeg"
@@ -772,9 +811,9 @@ const getProjects = (lang: 'pt' | 'en') => [
     category: "Dashboards",
     title: lang === 'pt' ? "Gestão de Saúde Operacional N1" : "L1 Operational Health Management",
     description: lang === 'pt'
-      ? "Dashboard estratégico conectado via API ao Jira, utilizando JQL. Apresenta ranking de chamados e filtros dinâmicos atualizados a cada 15 min."
-      : "Strategic dashboard connected via API to Jira, using JQL. Presents ticket ranking and dynamic filters updated every 15 min.",
-    tags: ["Jira API", "JQL", "Operational Health", "Management"],
+      ? "Painel ligado ao Jira pela API (JQL), com ranking de chamados e filtros atualizados a cada 15 min."
+      : "Dashboard connected to Jira through the API (JQL), with a ticket ranking and filters refreshed every 15 min.",
+    tags: ["Jira API", "JQL"],
     github: "https://www.linkedin.com/in/ygor-silva-developer/",
     githubIcon: Linkedin,
     images: [
@@ -841,6 +880,7 @@ export default function Portfolio() {
   const [toastMsg, setToastMsg] = React.useState<string | null>(null);
   const [focusedProject, setFocusedProject] = React.useState<ProjectItem | null>(null);
   const [isResumeModalOpen, setIsResumeModalOpen] = React.useState(false);
+  const [isMenuOpen, setIsMenuOpen] = React.useState(false);
   const isMounted = React.useSyncExternalStore(
     emptySubscribe,
     () => true,
@@ -995,8 +1035,8 @@ export default function Portfolio() {
         <a href="#" className="text-xl md:text-2xl font-black tracking-tighter text-white hover:opacity-90 transition-opacity">
           Y<span className="text-cyan-400">.</span>TEIXEIRA
         </a>
-        <div className="flex items-center gap-6">
-          <div className="hidden md:flex gap-7 text-xs font-mono tracking-widest uppercase text-stone-400">
+        <div className="flex items-center gap-3 lg:gap-6">
+          <div className="hidden lg:flex gap-7 text-sm text-stone-400">
             <a href="#about" className="hover:text-cyan-400 transition-colors">{t.nav.about}</a>
             <a href="#experience" className="hover:text-cyan-400 transition-colors">{t.nav.experience}</a>
             <a href="#projects" className="hover:text-cyan-400 transition-colors">{t.nav.projects}</a>
@@ -1006,7 +1046,7 @@ export default function Portfolio() {
           </div>
           <button
             onClick={() => setIsResumeModalOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-900/90 border border-cyan-500/30 text-stone-300 hover:text-cyan-300 hover:border-cyan-400 transition-all cursor-pointer text-xs font-mono font-medium tracking-wide shadow-sm"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-900/90 border border-cyan-500/30 text-stone-300 hover:text-cyan-300 hover:border-cyan-400 transition-all cursor-pointer text-sm font-medium"
           >
             <FileText className="w-3.5 h-3.5 text-cyan-400" />
             <span>{t.nav.resume}</span>
@@ -1017,15 +1057,31 @@ export default function Portfolio() {
               setLang(nextLang);
               setCurrentExpPage(0);
               setActiveCategory(translations[nextLang].projects.all);
-              setToastMsg(nextLang === 'en' ? 'SYS.LANG: English' : 'SYS.LANG: Português');
+              setToastMsg(nextLang === 'en' ? 'Language: English' : 'Idioma: Português');
               setTimeout(() => setToastMsg(null), 3000);
             }}
-            className="flex items-center justify-center px-3 py-1.5 rounded-lg bg-cyan-950/40 border border-cyan-500/30 text-cyan-300 hover:text-white hover:border-cyan-400 hover:bg-cyan-500/20 transition-all cursor-pointer text-xs font-mono font-bold tracking-widest"
-            aria-label="Toggle language"
+            className="flex items-center justify-center px-3 py-1.5 rounded-lg bg-cyan-950/40 border border-cyan-500/30 text-cyan-300 hover:text-white hover:border-cyan-400 hover:bg-cyan-500/20 transition-all cursor-pointer text-sm font-semibold"
+            aria-label={lang === 'pt' ? 'Mudar para inglês' : 'Switch to Portuguese'}
           >
-            [{t.nav.lang}]
+            {t.nav.lang}
+          </button>
+          <button
+            onClick={() => setIsMenuOpen(o => !o)}
+            className="lg:hidden flex items-center justify-center w-9 h-9 rounded-lg border border-stone-700 text-stone-300 hover:text-white hover:border-cyan-400 transition-colors cursor-pointer"
+            aria-label={t.nav.menu}
+            aria-expanded={isMenuOpen}
+            aria-controls="menu-mobile"
+          >
+            {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
+        {isMenuOpen && (
+          <div id="menu-mobile" className="lg:hidden absolute top-full left-0 right-0 border-b border-stone-800 bg-stone-950/95 backdrop-blur-md px-4 py-3 grid grid-cols-2 gap-1">
+            {[['#about', t.nav.about], ['#experience', t.nav.experience], ['#projects', t.nav.projects], ['#mapa-sistemas', lang === 'pt' ? 'Mapa 3D' : '3D map'], ['#skills', t.nav.tech], ['#contact', t.nav.contact]].map(([href, label]) => (
+              <a key={href} href={href} onClick={() => setIsMenuOpen(false)} className="px-3 py-3 rounded-lg text-stone-300 hover:text-white hover:bg-stone-900 text-base">{label}</a>
+            ))}
+          </div>
+        )}
       </nav>
 
       {/* Hero Section */}
@@ -1038,30 +1094,30 @@ export default function Portfolio() {
             className="flex-1 text-center md:text-left"
           >
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-4">
-              <span className="text-cyan-400 font-mono text-xs md:text-sm tracking-[0.2em] md:tracking-[0.25em] uppercase bg-cyan-950/60 border border-cyan-500/30 px-3 py-1 rounded-full flex items-center gap-2 shadow-[0_0_12px_rgba(6,182,212,0.15)]">
-                <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_8px_#22d3ee]" />
+              <span className="text-emerald-300 text-sm bg-emerald-950/40 border border-emerald-500/25 px-3 py-1 rounded-full flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-emerald-400" />
                 {t.hero.availability}
               </span>
             </div>
 
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-white tracking-tighter leading-[0.9] mb-6 md:mb-8 font-mono">
-              YGOR <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-violet-400">TEIXEIRA</span>
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-white tracking-tight leading-[0.95] mb-6 md:mb-8">
+              Ygor <span className="text-cyan-400">Teixeira</span>
             </h1>
             <p className="text-lg md:text-2xl text-stone-300 max-w-2xl font-light leading-relaxed mx-auto md:mx-0">
-              {t.hero.specialist} <span className="text-cyan-300 font-normal border-b border-cyan-400/50">{t.hero.rpa}</span> {t.hero.and} <span className="text-violet-300 font-normal border-b border-violet-400/50">{t.hero.dataInsight}</span>. {t.hero.description}
+              {t.hero.specialist} <span className="text-white font-normal">{t.hero.rpa}</span> {t.hero.and} <span className="text-white font-normal">{t.hero.dataInsight}</span>. {t.hero.description}
             </p>
             
             <div className="mt-10 md:mt-12 flex flex-col sm:flex-row flex-wrap gap-4 justify-center md:justify-start items-center">
               <a 
                 href="#projects" 
-                className="group w-full sm:w-auto flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-400 to-cyan-500 text-stone-950 font-bold px-8 py-4 rounded-xl hover:shadow-[0_0_25px_rgba(6,182,212,0.4)] transition-all font-mono uppercase tracking-wider text-xs cursor-pointer"
+                className="group w-full sm:w-auto flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-400 to-cyan-500 text-stone-950 font-bold px-8 py-4 rounded-xl hover:shadow-[0_0_25px_rgba(6,182,212,0.4)] transition-all text-sm cursor-pointer"
               >
                 {t.hero.viewProjects}
                 <ArrowUpRight className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
               </a>
               <button
                 onClick={() => setIsResumeModalOpen(true)}
-                className="group w-full sm:w-auto flex items-center justify-center gap-2 bg-stone-900/90 hover:bg-stone-850 text-stone-200 hover:text-white font-bold px-6 py-4 rounded-xl border border-stone-800 hover:border-cyan-400/50 hover:shadow-[0_0_20px_rgba(6,182,212,0.2)] transition-all font-mono uppercase tracking-wider text-xs cursor-pointer"
+                className="group w-full sm:w-auto flex items-center justify-center gap-2 bg-stone-900/90 hover:bg-stone-850 text-stone-200 hover:text-white font-bold px-6 py-4 rounded-xl border border-stone-800 hover:border-cyan-400/50 hover:shadow-[0_0_20px_rgba(6,182,212,0.2)] transition-all text-sm cursor-pointer"
               >
                 <FileText className="w-4 h-4 text-cyan-400 group-hover:scale-110 transition-transform" />
                 <span>{t.hero.downloadCv}</span>
@@ -1112,14 +1168,6 @@ export default function Portfolio() {
                 </div>
               </div>
             </ArcReactorFrame>
-            <div className="hidden sm:block absolute -bottom-4 -right-4 bg-stone-900/95 border border-cyan-500/30 p-3.5 rounded-xl backdrop-blur-md shadow-xl z-20">
-              <div className="flex items-center gap-3">
-                <Rocket className="text-cyan-400 w-5 h-5" />
-                <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-white leading-tight">
-                  {t.hero.badge[0]} <br />{t.hero.badge[1]}
-                </span>
-              </div>
-            </div>
           </motion.div>
         </div>
       </section>
@@ -1153,7 +1201,7 @@ export default function Portfolio() {
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.5, delay: 0.2 }}
               >
-                {t.about.p2} <span className="text-cyan-400 font-mono italic">{t.about.p2_italic}</span>{t.about.p2_rest}
+                {t.about.p2} <span className="text-white font-semibold">{t.about.p2_italic}</span>{t.about.p2_rest}
               </motion.p>
               <motion.p
                 initial={{ opacity: 0, y: 15 }}
@@ -1161,7 +1209,7 @@ export default function Portfolio() {
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.5, delay: 0.3 }}
               >
-                {t.about.p3} <span className="text-white font-semibold">{t.about.p3_bold}</span> {t.about.p3_mid} <span className="text-cyan-300 font-semibold">{t.about.p3_role}</span>{t.about.p3_rest}
+                {t.about.p3} <span className="text-white font-semibold">{t.about.p3_bold}</span>{t.about.p3_mid} <span className="text-white font-semibold">{t.about.p3_role}</span>{t.about.p3_rest}
               </motion.p>
               <motion.p
                 initial={{ opacity: 0, y: 15 }}
@@ -1175,21 +1223,28 @@ export default function Portfolio() {
           </div>
           <div className="grid grid-cols-2 gap-4">
             <Card3D glowColor="cyan">
-              <div className="p-8 flex flex-col items-center justify-center text-center">
-                <span className="text-4xl font-black text-cyan-400 mb-2 font-mono">5+</span>
-                <span className="text-xs uppercase font-mono tracking-widest text-stone-400">{t.about.stat1}</span>
+              <div className="p-6 md:p-8 flex flex-col items-center justify-center text-center">
+                <span className="text-4xl font-black text-cyan-400 mb-2">4</span>
+                <span className="text-sm text-stone-400">{t.about.stat1}</span>
               </div>
             </Card3D>
-            <Card3D glowColor="violet">
-              <div className="p-8 flex flex-col items-center justify-center text-center">
-                <span className="text-4xl font-black text-violet-400 mb-2 font-mono">100%</span>
-                <span className="text-xs uppercase font-mono tracking-widest text-stone-400">{t.about.stat2}</span>
+            <Card3D glowColor="cyan">
+              <div className="p-6 md:p-8 flex flex-col items-center justify-center text-center">
+                <span className="text-4xl font-black text-cyan-400 mb-2">3</span>
+                <span className="text-sm text-stone-400">{t.about.stat2}</span>
               </div>
             </Card3D>
             <Card3D glowColor="cyan" className="col-span-2">
-              <div className="p-6 md:p-8 flex items-center gap-6">
-                <Factory className="w-12 h-12 text-cyan-500/60 shrink-0" />
-                <p className="text-sm italic text-stone-300 font-mono leading-relaxed">{t.about.quote}</p>
+              <div className="p-6 md:p-8">
+                <p className="text-white font-semibold mb-3">{t.about.howTitle}</p>
+                <ul className="space-y-2">
+                  {t.about.how.map((item) => (
+                    <li key={item} className="flex gap-3 text-sm text-stone-300 leading-relaxed">
+                      <Check className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </Card3D>
           </div>
@@ -1263,15 +1318,15 @@ export default function Portfolio() {
         transition={{ duration: 0.8, ease: "easeOut" }}
       >
         <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
             <div className="flex-1">
               <SectionHeading icon={Layers}>{t.projects.title}</SectionHeading>
               <div className="flex flex-col gap-1 -mt-8">
-                <p className="text-stone-500 text-sm max-w-xl font-mono uppercase tracking-wider">
+                <p className="text-stone-400 text-base max-w-xl">
                   {t.projects.subtitle}
                 </p>
-                <p className="text-xs text-stone-600 italic font-mono flex items-center gap-1.5 leading-relaxed">
-                  <span className="w-1 h-1 rounded-full bg-cyan-500/50 shrink-0" />
+                <p className="text-sm text-stone-500 flex items-start gap-1.5 leading-relaxed max-w-xl">
+                  <span className="w-1 h-1 rounded-full bg-cyan-500/50 shrink-0 mt-2" />
                   {t.projects.note}
                 </p>
               </div>
@@ -1283,7 +1338,7 @@ export default function Portfolio() {
                 <button
                   key={cat}
                   onClick={() => setActiveCategory(cat)}
-                  className={`px-4 md:px-5 py-2 md:py-2.5 rounded-xl text-[9px] md:text-[10px] font-bold uppercase tracking-[0.2em] transition-all duration-500 relative whitespace-nowrap ${
+                  className={`px-4 py-2 rounded-xl text-sm font-medium transition-all duration-500 relative whitespace-nowrap ${
                     currentActiveCategory === cat ? 'text-white' : 'text-stone-500 hover:text-stone-300'
                   }`}
                 >
@@ -1332,6 +1387,15 @@ export default function Portfolio() {
         </div>
       </motion.section>
 
+      {/* Mapa 3D: como os sistemas se conectam (canvas próprio, sem biblioteca) */}
+      <section id="mapa-sistemas" className="py-24 px-6 scroll-mt-24">
+        <div className="max-w-6xl mx-auto">
+          <SectionHeading icon={Network}>{t.map.title}</SectionHeading>
+          <p className="text-stone-400 text-base max-w-3xl -mt-8 mb-8 leading-relaxed">{t.map.subtitle}</p>
+          <MapaSistemas3D lang={lang} labels={t.map} />
+        </div>
+      </section>
+
       {/* Project Statistics Section */}
       <motion.section 
         id="project-statistics" 
@@ -1345,7 +1409,7 @@ export default function Portfolio() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
               <SectionHeading icon={BarChart2}>{t.stats.title}</SectionHeading>
-              <p className="text-stone-500 text-sm max-w-xl font-mono uppercase tracking-wider -mt-8">
+              <p className="text-stone-400 text-base max-w-xl -mt-8">
                 {t.stats.subtitle}
               </p>
             </div>
@@ -1364,7 +1428,7 @@ export default function Portfolio() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-stone-800/60">
                 <div className="flex items-center gap-2.5">
                   <BarChart3 className="w-5 h-5 text-cyan-400" />
-                  <span className="text-white font-mono text-sm font-bold uppercase tracking-wider">
+                  <span className="text-white text-sm font-semibold">
                     {t.stats.chartTitle}
                   </span>
                 </div>
@@ -1566,11 +1630,9 @@ export default function Portfolio() {
                   viewport={{ once: true, margin: "-50px" }}
                   transition={{ duration: 0.6, delay: idx * 0.15 }}
                 >
-                  <h3 className="text-white font-mono text-sm uppercase tracking-tighter mb-6 flex items-center gap-3">
+                  <h3 className="text-white font-semibold text-base mb-6 flex items-center gap-3">
                     <motion.div 
-                      whileHover={{ scale: 1.2, rotate: [0, -10, 10, -10, 0] }} 
-                      transition={{ duration: 0.4 }}
-                      className="cursor-pointer"
+                      className=""
                     >
                       <Icon className={`w-6 h-6 ${section.color}`} />
                     </motion.div>
@@ -1590,7 +1652,7 @@ export default function Portfolio() {
                         <div className="flex justify-between items-center text-stone-200 font-bold text-sm group-hover:text-cyan-400 transition-colors">
                           {s.name}
                         </div>
-                        <div className="text-xs font-mono text-stone-500 leading-relaxed uppercase tracking-wide group-hover:text-stone-300 transition-colors">
+                        <div className="text-sm text-stone-500 leading-relaxed group-hover:text-stone-300 transition-colors">
                           {s.details}
                         </div>
                       </motion.li>
@@ -1609,7 +1671,7 @@ export default function Portfolio() {
       {/* Footer / Contact */}
       <motion.footer 
         id="contact" 
-        className="py-32 px-6 border-t border-white/5 scroll-mt-24"
+        className="pt-28 pb-36 md:pb-28 px-6 border-t border-white/5 scroll-mt-24"
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-100px" }}
@@ -1624,9 +1686,10 @@ export default function Portfolio() {
             <div className="inline-flex items-center justify-center p-3 rounded-2xl bg-cyan-950/40 border border-cyan-500/30 text-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.15)] mb-6">
               <Send className="w-6 h-6" />
             </div>
-            <h2 className="text-4xl md:text-6xl font-bold text-white mb-8 tracking-tighter uppercase">
-              {t.contact.title_1} <br /> <span className="text-cyan-400 italic">{t.contact.title_2}</span>
+            <h2 className="text-4xl md:text-6xl font-bold text-white mb-4 tracking-tight">
+              {t.contact.title}
             </h2>
+            <p className="text-stone-400 text-lg">{t.contact.subtitle}</p>
             <div className="flex flex-col md:flex-row justify-center items-center gap-8 md:gap-12 mt-12">
               <button
                 onClick={() => setIsResumeModalOpen(true)}
@@ -1636,11 +1699,11 @@ export default function Portfolio() {
                   <FileText className="w-8 h-8" />
                 </div>
                 <div className="text-left">
-                  <span className="text-[10px] uppercase tracking-widest block text-stone-500 font-mono">
-                    {lang === 'pt' ? 'CURRÍCULO' : 'RESUME'}
+                  <span className="text-xs block text-stone-500">
+                    {lang === 'pt' ? 'Currículo' : 'Resume'}
                   </span>
-                  <span className="text-lg font-mono font-bold text-white group-hover:text-cyan-300 transition-colors">
-                    {lang === 'pt' ? 'Baixar PDF Oficial' : 'Download Official PDF'}
+                  <span className="text-lg font-semibold text-white group-hover:text-cyan-300 transition-colors">
+                    {lang === 'pt' ? 'Baixar PDF' : 'Download PDF'}
                   </span>
                 </div>
               </button>
@@ -1653,7 +1716,7 @@ export default function Portfolio() {
                   <Mail className="w-8 h-8" />
                 </div>
                 <div className="text-left">
-                  <span className="text-[10px] uppercase tracking-widest block text-stone-500 font-mono">{t.contact.email}</span>
+                  <span className="text-xs block text-stone-500">{t.contact.email}</span>
                   <span className="text-lg">ygor-1996@hotmail.com</span>
                 </div>
               </motion.a>
@@ -1667,14 +1730,14 @@ export default function Portfolio() {
                   <Linkedin className="w-8 h-8" />
                 </div>
                 <div className="text-left">
-                  <span className="text-[10px] uppercase tracking-widest block text-stone-500 font-mono">LinkedIn</span>
+                  <span className="text-xs block text-stone-500">LinkedIn</span>
                   <span className="text-lg">/in/ygor-silva-developer</span>
                 </div>
               </motion.a>
             </div>
           </motion.div>
           
-          <div className="mt-48 text-[10px] font-mono tracking-[0.4em] uppercase text-stone-600">
+          <div className="mt-32 text-sm text-stone-500">
             {t.contact.footer}
           </div>
         </div>
