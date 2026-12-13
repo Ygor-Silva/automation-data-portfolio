@@ -122,7 +122,9 @@ MÉTRICAS E CASES DE SUCESSO:
 0. **Tecnolimp (atual, desde set/2026 — Analista & Desenvolvedor de Sistemas)**:
    - Sustenta o ERP Senior (LSP, SGI, integrações REST/SOAP) e constrói sistemas web integrados a ele.
    - **Rodaz** (em homologação, com dados fictícios): SaaS multi-tenant e white-label de gestão de frotas (Next.js 16, PostgreSQL com RLS, RBAC com 6 papéis), **109 testes automatizados**, CI no GitHub Actions, Docker e auditoria de segurança com **nível de 90%**.
-   - **Portal Corporativo de Relatórios** (em produção): login único para RH, Financeiro, Operações e TI; workers Python leem o Oracle e publicam por fila no Supabase; permissão por papel aplicada no banco; **49 migrations** versionadas e testes E2E.
+   - **Portal Corporativo de Relatórios** (em produção): login único para RH, Financeiro, Operações e TI; workers Python leem o Oracle e publicam por fila no Supabase; permissão por papel aplicada no banco; **100 migrations** versionadas e testes E2E.
+   - **Admissão Digital** (em produção): candidato envia documentos pelo celular (5 idiomas, fotos cifradas no aparelho), DP confere um por um e a solicitação de admissão vai ao ERP por web service.
+   - **Quadro de Vagas** (em produção): abre e fecha vagas temporárias e efetivas no ERP via web service, avisa o solicitante por e-mail, guarda histórico por vaga; 48 testes E2E.
    - **Férias & Coberturas** (em desenvolvimento): planejamento de férias de 3 empresas, cobertura por proximidade (geocodificação), saldo de recesso em Python e trava de demissão via web service SOAP do ERP, com LGPD por papel.
    - **App de Campo (PWA)** (em homologação): registro em campo com fotos e sync bidirecional Oracle ↔ Supabase a cada 30 min.
    - **Engenharia de Agentes com Claude Code**: subagentes por complexidade (Haiku, Sonnet, Opus), skills e auditoria de segurança em 12 riscos.

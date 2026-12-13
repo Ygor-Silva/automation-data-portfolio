@@ -41,7 +41,7 @@ export const resumeData: ResumeData = {
   highlights: [
     "98% de cumprimento de SLA e redução de 20% em chamados recorrentes a partir da análise de dados históricos de incidentes (Hepta).",
     "Dashboards em Power BI para monitoramento de SLAs e KPIs de 8 clientes estratégicos, com melhoria de 15% na velocidade de resolução de incidentes (Hepta).",
-    "Portal corporativo de relatórios em produção, integrado ao ERP Oracle, com permissão por área e papel aplicada no banco e 49 migrations versionadas (Tecnolimp).",
+    "Portal corporativo de relatórios em produção, integrado ao ERP Oracle, com permissão por área e papel aplicada no banco e 100 migrations versionadas (Tecnolimp).",
     "SaaS multi-tenant de gestão de frotas com 109 testes automatizados e CI/CD, em homologação (Tecnolimp)."
   ],
   experiences: [
@@ -52,6 +52,8 @@ export const resumeData: ResumeData = {
       bullets: [
         "Sustentação e evolução do ERP Senior (Sapiens): regras de negócio em LSP, relatórios SGI e integrações via Web Services.",
         "Portal Corporativo de Relatórios (em produção): login único para RH, Financeiro, Operacional e TI; workers em Python leem o Oracle em modo somente leitura e publicam por fila no Supabase (PostgreSQL); permissão por área, relatório e papel aplicada com Row Level Security; testes E2E com Playwright.",
+        "Admissão Digital (em produção): o candidato envia os documentos pelo celular (página em 5 idiomas, fotos reduzidas e cifradas no aparelho), o DP confere cada um e a solicitação de admissão segue ao Senior por web service.",
+        "Quadro de Vagas (em produção): abertura e fechamento de vagas temporárias e efetivas no Senior via web service, aviso por e-mail ao solicitante, histórico por vaga e 48 testes E2E.",
         "Férias e Coberturas (em desenvolvimento): módulo de RH para 3 empresas do grupo com planejamento de férias, sugestão de cobertura por geolocalização, cálculo de saldo de recesso em Python e trava de demissão integrada ao Senior via web service SOAP.",
         "Rodaz (em homologação): SaaS multi-tenant de gestão de frotas em Next.js 16, TypeScript e PostgreSQL, com isolamento por cliente (RLS), RBAC com 6 papéis, 109 testes automatizados, GitHub Actions e Docker.",
         "App de registro em campo (em homologação): PWA em Next.js e Supabase com fotos e fila de integração bidirecional com o Oracle.",

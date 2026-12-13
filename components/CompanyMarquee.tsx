@@ -63,18 +63,13 @@ export function CompanyMarquee({ lang = 'pt' }: { lang?: 'pt' | 'en' }) {
 
       <div className="max-w-6xl mx-auto mb-12 text-center">
         <div className="flex items-center justify-center gap-3 mb-3">
-          <div className="p-2 rounded-lg bg-cyan-950/40 border border-cyan-500/30 text-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.15)]">
+          <div className="p-2 rounded-lg bg-cyan-950/40 border border-cyan-500/30 text-cyan-400">
             <Building2 className="w-5 h-5" />
           </div>
-          <h2 className="text-2xl md:text-3xl font-black tracking-tight text-white uppercase font-mono">
-            {lang === 'pt' ? 'Empresas & Trajetória' : 'Companies & Career History'}
+          <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-white">
+            {lang === 'pt' ? 'Onde trabalhei' : "Where I've worked"}
           </h2>
         </div>
-        <p className="text-stone-400 text-xs md:text-sm max-w-2xl mx-auto font-mono uppercase tracking-wider">
-          {lang === 'pt' 
-            ? 'Grandes organizações onde atuei construindo soluções de alto impacto' 
-            : 'Top organizations where I built high-impact systems & solutions'}
-        </p>
       </div>
 
       {/* Infinite Marquee Wrapper with Edge Fade Mask */}
