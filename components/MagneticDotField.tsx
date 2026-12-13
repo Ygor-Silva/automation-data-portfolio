@@ -70,7 +70,7 @@ export default function MagneticDotField() {
         p.ox += (tx - p.ox) * 0.18; p.oy += (ty - p.oy) * 0.18;
 
         luz = Math.min(1.6, luz * K) * p.vin;
-        const a = Math.min(0.95, (0.13 + 0.06 * K) * p.vin + luz * 0.55);
+        const a = Math.min(0.95, (0.09 + 0.04 * K) * p.vin + luz * 0.55);
         if (a < 0.02) continue;
         const m = Math.min(1, luz * 1.1), cyan = p.tom < 0;
         const r = Math.round(120 + ((cyan ? 34 : 167) - 120) * m);
