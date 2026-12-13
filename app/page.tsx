@@ -57,7 +57,6 @@ import Showcase3D from '../components/Showcase3D';
 import MagneticDotField from '../components/MagneticDotField';
 import MapaSistemas3D from '../components/MapaSistemas3D';
 import { 
-  JarvisDataSpine, 
   Card3D, 
   ArcReactorFrame, 
 } from '../components/JarvisHUD';
@@ -258,9 +257,9 @@ const ProjectCard = ({
 
             {/* Hover overlay hint */}
             <div className="absolute inset-0 bg-stone-950/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none z-20">
-              <span className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-stone-900/90 border border-cyan-400/50 text-cyan-300 font-mono text-[11px] shadow-xl tracking-wider uppercase backdrop-blur-md">
-                <Maximize2 className="w-3.5 h-3.5 text-cyan-400" />
-                {lang === 'pt' ? 'Clique para Modo Foco' : 'Click for Focus Mode'}
+              <span className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-stone-900/90 border border-stone-700 text-stone-100 text-sm">
+                <Maximize2 className="w-4 h-4 text-cyan-400" />
+                {lang === 'pt' ? 'Ver detalhes' : 'View details'}
               </span>
             </div>
             
@@ -280,48 +279,18 @@ const ProjectCard = ({
         )}
 
         <div className="p-6 flex flex-col flex-1">
-          <div className="flex items-center justify-between gap-3 mb-4">
-            <div className="flex items-center gap-3">
-              <div className="p-2 bg-stone-800/80 rounded-lg group-hover:bg-cyan-400/10 transition-colors">
-                <Code2 className="text-stone-400 group-hover:text-cyan-400 w-5 h-5" />
-              </div>
-              <h3 className="text-lg font-bold text-white group-hover:text-cyan-400 transition-colors leading-tight">{title}</h3>
-            </div>
-            <button 
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setIsExpanded(!isExpanded);
-              }}
-              className="text-stone-500 hover:text-cyan-400 transition-colors p-1"
-            >
-              <ChevronDown className={`w-5 h-5 transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}`} />
-            </button>
-          </div>
-          
-          <p className={`text-stone-400 text-sm mb-6 leading-relaxed transition-all duration-300 ${isExpanded ? '' : 'line-clamp-2'}`}>
+          <h3 className="text-lg font-bold text-white group-hover:text-cyan-400 transition-colors leading-snug mb-2">{title}</h3>
+          <p className="text-stone-400 text-sm mb-5 leading-relaxed line-clamp-3">
             {description}
           </p>
 
-          {/* Expandable details with smooth height transition */}
-          <motion.div
-            initial={false}
-            animate={{ height: isExpanded ? 'auto' : 0, opacity: isExpanded ? 1 : 0 }}
-            className="overflow-hidden"
-          >
-            <div className="pt-2 pb-6 border-t border-stone-800/50 mt-4">
-              <p className="text-xs text-stone-500 font-mono leading-relaxed">
-                Focado em eficiência operacional, automação de processos complexos e geração de valor através de inteligência de dados aplicada.
-              </p>
-            </div>
-          </motion.div>
-          
           <div className="flex flex-wrap gap-2 mt-auto">
-            {tags.map((tag: string) => (
-              <span key={tag} className="text-[9px] uppercase font-mono tracking-widest px-2 py-1 bg-stone-900/90 text-stone-400 rounded border border-stone-800 group-hover:border-cyan-500/30 transition-colors">
+            {tags.slice(0, 4).map((tag: string) => (
+              <span key={tag} className="text-xs px-2 py-0.5 text-stone-400 rounded-md border border-stone-800">
                 {tag}
               </span>
             ))}
+            {tags.length > 4 && <span className="text-xs px-1 py-0.5 text-stone-500">+{tags.length - 4}</span>}
           </div>
         </div>
       </div>
@@ -1013,7 +982,6 @@ export default function Portfolio() {
   return (
     <main className="bg-[#050505] min-h-screen text-stone-200 selection:bg-cyan-500/30 selection:text-cyan-200">
       <InteractiveBackground />
-      {!focusedProject && <JarvisDataSpine lang={lang} activeSection={activeSector} />}
 
       {/* Focus Mode Overlay Component */}
       <ProjectFocusModal
@@ -1287,7 +1255,7 @@ export default function Portfolio() {
           </div>
 
           <div className="mt-12 flex flex-col md:flex-row justify-between items-center border-t border-stone-800 pt-8 gap-6">
-            <div className="text-xs font-mono text-stone-500 uppercase tracking-[0.2em] flex items-center gap-4 order-2 md:order-1">
+            <div className="text-sm text-stone-500 flex items-center gap-4 order-2 md:order-1">
               <span className="w-8 h-px bg-stone-800" />
               {t.experience.page} {currentExpPage + 1} {t.experience.of} {totalExpPages}
               <span className="w-8 h-px bg-stone-800" />
@@ -1299,14 +1267,14 @@ export default function Portfolio() {
                 className="flex items-center gap-3 px-6 py-3 bg-stone-900 border border-stone-800 rounded-2xl hover:border-cyan-400 hover:bg-cyan-400/5 transition-all duration-300 disabled:opacity-20 disabled:cursor-not-allowed group active:scale-95"
               >
                 <ArrowLeft className="w-5 h-5 text-white group-hover:text-cyan-400 group-hover:-translate-x-1 transition-transform" />
-                <span className="text-xs font-bold uppercase tracking-widest text-stone-400 group-hover:text-white transition-colors">{t.experience.prev}</span>
+                <span className="text-sm font-medium text-stone-300 group-hover:text-white transition-colors">{t.experience.prev}</span>
               </button>
               <button 
                 onClick={() => setCurrentExpPage(p => Math.min(totalExpPages - 1, p + 1))}
                 disabled={currentExpPage === totalExpPages - 1}
                 className="flex items-center gap-3 px-6 py-3 bg-stone-900 border border-stone-800 rounded-2xl hover:border-cyan-400 hover:bg-cyan-400/5 transition-all duration-300 disabled:opacity-20 disabled:cursor-not-allowed group active:scale-95"
               >
-                <span className="text-xs font-bold uppercase tracking-widest text-stone-400 group-hover:text-white transition-colors">{t.experience.next}</span>
+                <span className="text-sm font-medium text-stone-300 group-hover:text-white transition-colors">{t.experience.next}</span>
                 <ArrowRight className="w-5 h-5 text-white group-hover:text-cyan-400 group-hover:translate-x-1 transition-transform" />
               </button>
             </div>
@@ -1342,12 +1310,12 @@ export default function Portfolio() {
             </div>
             
             {/* Filter Bar */}
-            <div className="flex overflow-x-auto no-scrollbar pb-1 md:pb-0 gap-2 bg-stone-900/50 p-1.5 rounded-2xl border border-stone-800 backdrop-blur-sm self-start max-w-full">
+            <div className="grid grid-cols-2 sm:flex gap-1.5 bg-stone-900/50 p-1.5 rounded-2xl border border-stone-800 backdrop-blur-sm self-start max-w-full">
               {categories.map(cat => (
                 <button
                   key={cat}
                   onClick={() => { setActiveCategory(cat); setProjPage(0); }}
-                  className={`px-4 py-2 rounded-xl text-sm font-medium transition-all duration-500 relative whitespace-nowrap ${
+                  className={`px-3.5 py-2 rounded-xl text-sm font-medium transition-all duration-500 relative whitespace-nowrap ${
                     currentActiveCategory === cat ? 'text-white' : 'text-stone-500 hover:text-stone-300'
                   }`}
                 >

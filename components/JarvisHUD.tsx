@@ -211,8 +211,8 @@ export function Card3D({ children, className = '', id, glowColor = 'cyan' }: Car
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
 
-    const rotX = ((y - centerY) / centerY) * -7; // Max tilt 7 deg
-    const rotY = ((x - centerX) / centerX) * 7;
+    const rotX = ((y - centerY) / centerY) * -3; // inclinação leve
+    const rotY = ((x - centerX) / centerX) * 3;
 
     setRotateX(rotX);
     setRotateY(rotY);
@@ -249,12 +249,6 @@ export function Card3D({ children, className = '', id, glowColor = 'cyan' }: Car
         }}
         className={`preserve-3d relative w-full h-full rounded-2xl border border-stone-800/90 bg-stone-950/70 backdrop-blur-md transition-shadow duration-300 ${glowBorder}`}
       >
-        {/* Tactical HUD Corner Reticles */}
-        <div className="pointer-events-none absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2 border-cyan-400/40 group-hover:border-cyan-400 transition-colors z-20" />
-        <div className="pointer-events-none absolute top-2 right-2 w-3 h-3 border-t-2 border-r-2 border-cyan-400/40 group-hover:border-cyan-400 transition-colors z-20" />
-        <div className="pointer-events-none absolute bottom-2 left-2 w-3 h-3 border-b-2 border-l-2 border-cyan-400/40 group-hover:border-cyan-400 transition-colors z-20" />
-        <div className="pointer-events-none absolute bottom-2 right-2 w-3 h-3 border-b-2 border-r-2 border-cyan-400/40 group-hover:border-cyan-400 transition-colors z-20" />
-
         {/* Content Container */}
         <div className="relative z-10 w-full h-full">
           {children}
@@ -270,35 +264,8 @@ export function Card3D({ children, className = '', id, glowColor = 'cyan' }: Car
 export function ArcReactorFrame({ children }: { children: React.ReactNode }) {
   return (
     <div className="relative flex items-center justify-center select-none">
-      {/* Outer 3D Perspective Spinning Ring */}
-      <motion.div
-        animate={{ rotate: 360 }}
-        transition={{ repeat: Infinity, duration: 25, ease: 'linear' }}
-        className="absolute w-52 h-52 sm:w-72 sm:h-72 md:w-96 md:h-96 rounded-full border border-dashed border-cyan-400/30 pointer-events-none"
-      />
-
-      {/* Counter-rotating Target Ring with Tick Marks */}
-      <motion.div
-        animate={{ rotate: -360 }}
-        transition={{ repeat: Infinity, duration: 18, ease: 'linear' }}
-        className="absolute w-60 h-60 sm:w-80 sm:h-80 md:w-[410px] md:h-[410px] rounded-full border border-cyan-500/20 pointer-events-none flex items-center justify-between px-1"
-      >
-        <span className="text-[8px] font-mono text-cyan-400/70">00°</span>
-        <span className="text-[8px] font-mono text-cyan-400/70">90°</span>
-        <span className="text-[8px] font-mono text-cyan-400/70">180°</span>
-        <span className="text-[8px] font-mono text-cyan-400/70">270°</span>
-      </motion.div>
-
-      {/* Segmented Arc Reactor Glow */}
-      <motion.div
-        animate={{ scale: [1, 1.04, 1] }}
-        transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
-        className="absolute w-48 h-48 sm:w-64 sm:h-64 md:w-88 md:h-88 rounded-full border-2 border-cyan-400/40 shadow-[0_0_50px_rgba(6,182,212,0.25)] pointer-events-none"
-      />
-
-      {/* Target Reticle Crosshairs */}
-      <div className="absolute top-1/2 -left-4 -right-4 h-[1px] bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent pointer-events-none" />
-      <div className="absolute left-1/2 -top-4 -bottom-4 w-[1px] bg-gradient-to-b from-transparent via-cyan-400/30 to-transparent pointer-events-none" />
+      {/* Anel discreto e estático em volta da foto */}
+      <div className="absolute w-48 h-48 sm:w-64 sm:h-64 md:w-88 md:h-88 rounded-full border border-cyan-400/30 shadow-[0_0_40px_rgba(6,182,212,0.15)] pointer-events-none" />
 
       {/* Inner Avatar/Content */}
       <div className="relative z-10">
